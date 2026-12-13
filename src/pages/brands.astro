@@ -53,7 +53,7 @@ const groups = [
   description="부천역 남문안경 대표 취급 브랜드. 렌즈는 자이스·호야·쇼와 등, 안경테·선글라스는 페레가모·오클리·카잘 등 국내외 다수, 콘택트렌즈는 아큐브·클리어원데이 등을 매장에서 만나보세요."
   crumbs={crumbs}
 >
-  <PageHero eyebrow="브랜드" title="대표 취급 브랜드" lead="아래는 잘 알려진 대표 브랜드 일부입니다. 이 밖에도 국내외 여러 브랜드의 안경테와 렌즈를 갖추고 있습니다." />
+  <PageHero eyebrow="브랜드" title={`부천역 ${store.name} 대표 취급 브랜드`} lead="아래는 잘 알려진 대표 브랜드 일부입니다. 이 밖에도 국내외 여러 브랜드의 안경테와 렌즈를 갖추고 있습니다." />
   <section class="section">
     <div class="container groups">
       {groups.map((g) => (
