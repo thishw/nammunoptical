@@ -71,7 +71,8 @@ export function websiteSchema(site: URL | string) {
     '@type': 'WebSite',
     '@id': id.website,
     url: abs(site, '/'),
-    name: `${store.name} 공식 홈페이지`,
+    name: store.name,
+    alternateName: `${store.name} 공식 홈페이지`,
     inLanguage: 'ko-KR',
     publisher: { '@id': id.business },
   };

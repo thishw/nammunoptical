@@ -12,7 +12,7 @@
   --green: #1d4a39;
   --green-2: #2c6a52;
   --green-soft: #e6eee9;
-  --brass: #94763a;
+  --brass: #7d6330; /* AA 4.5:1 이상 (paper·surface·soft 위) — 2026-12-14 대비 보정, 이전 #94763a */
   --brass-soft: #f3ecdd;
 
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',

@@ -24,6 +24,7 @@
 | `public/` | `CNAME`, favicon, OG 이미지 |
 | `scripts/audit_site.py` | 배포 전 감사 (아래 Checks) |
 | `scripts/check_overflow.py` | 390px 가로 넘침 검사 (thishw/hiway 와 같은 검사) |
+| `scripts/indexnow.py` | 배포 후 사이트맵 URL 전체를 IndexNow 로 제출 |
 | `.github/workflows/` | `pages.yml` 배포, `check.yml` 은 PR 게이트 |
 
 ## 로컬 개발
@@ -53,6 +54,8 @@ CI 의 액션은 모두 커밋 SHA 로 고정한다(버전은 주석). 올릴 �
 ## Deploy
 
 `pages.yml` 은 `main` 푸시와 수동 실행 때 `npm ci` → `npm run build` → audit → GitHub Pages 순으로 배포한다. audit 이 실패하면 배포하지 않고, 이미 떠 있는 사이트는 그대로 남는다.
+
+배포가 성공하면 `indexnow` job 이 라이브 사이트맵의 URL 전체를 IndexNow(`api.indexnow.org`)로 제출한다(`scripts/indexnow.py`, 키 = `public/<32자 hex>.txt`). 제출 실패는 배포 결과에 영향을 주지 않는다(`continue-on-error`). 로컬 확인: `python3 scripts/indexnow.py --sitemap dist/sitemap-0.xml --dry-run`.
 
 ## 운영 규칙
 

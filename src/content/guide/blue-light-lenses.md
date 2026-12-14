@@ -1,6 +1,6 @@
 ---
 title: "블루라이트 차단 렌즈 효과와 한계: 근거로 본 정리"
-description: "블루라이트 차단 렌즈가 눈 피로, 수면, 망막 보호에 효과가 있는지 Cochrane 2023 체계적 문헌고찰과 미국안과학회(AAO) 입장을 바탕으로 정리했습니다. 근거 수준과 한계, 디지털 눈 피로를 실제로 줄이는 방법을 함께 설명합니다."
+description: "블루라이트 차단 렌즈가 눈 피로·수면·망막 보호에 효과가 있는지 Cochrane 2023 문헌고찰과 미국안과학회(AAO) 입장으로 정리했습니다."
 published: 2026-11-06
 updated: 2026-11-06
 keywords: ["블루라이트 차단 렌즈", "블루라이트 안경 효과", "블루라이트 차단 안경 수면", "디지털 눈 피로", "20-20-20 규칙", "Cochrane 블루라이트"]
@@ -14,7 +14,7 @@ faq:
     a: "Cochrane 리뷰에서 보고된 부작용은 두통, 착용 불편감 등 가볍고 드물었으며 일반 렌즈에서도 비슷하게 나타났습니다. 다만 일부 렌즈는 노란 색조나 표면 반사가 있어 색 구분이 중요한 작업에서는 불편할 수 있습니다."
 sources:
   - title: "Cochrane - Blue-light filtering spectacle lenses for visual performance, sleep, and macular health in adults (2023)"
-    url: "https://www.cochrane.org/evidence/CD013244"
+    url: "https://www.cochrane.org/evidence/CD013244_blue-light-filtering-spectacle-lenses-visual-performance-macular-back-part-eye-protection-and"
   - title: "American Academy of Ophthalmology - Should You Be Worried About Blue Light?"
     url: "https://www.aao.org/eye-health/tips-prevention/should-you-be-worried-about-blue-light"
   - title: "American Academy of Ophthalmology - Computers, Digital Devices, and Eye Strain"
