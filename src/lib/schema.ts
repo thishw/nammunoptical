@@ -7,6 +7,13 @@ import type { QA } from '../data/services';
 
 export const abs = (site: URL | string, path = '/') => new URL(path, site).toString();
 
+/**
+ * frontmatter 날짜(YYYY-MM-DD, 시간 없음 → UTC 자정 Date)를 매장 시간대(Asia/Seoul, store.ts의
+ * yearsInBusiness와 같은 기준) 자정의 ISO 8601 전체 형식으로 낸다. 날짜는 바꾸지 않는다 —
+ * 구글 리치 결과 테스트가 날짜만 있는 값에 «시간대 누락» 경고를 낸다.
+ */
+export const kstMidnight = (d: Date) => `${d.toISOString().slice(0, 10)}T00:00:00+09:00`;
+
 const ids = (site: URL | string) => ({
   business: abs(site, '/#optician'),
   website: abs(site, '/#website'),
@@ -123,8 +130,8 @@ export function articleSchema(
     headline: a.title,
     description: a.description,
     mainEntityOfPage: abs(site, a.path),
-    datePublished: a.published.toISOString().slice(0, 10),
-    dateModified: a.updated.toISOString().slice(0, 10),
+    datePublished: kstMidnight(a.published),
+    dateModified: kstMidnight(a.updated),
     inLanguage: 'ko-KR',
     image: a.image,
     author: { '@id': id.business },

@@ -34,7 +34,8 @@ export default defineConfig({
         const article = jsonLd && JSON.parse(jsonLd)['@graph']?.find(
           (/** @type {{ '@type': string }} */ node) => node['@type'] === 'Article',
         );
-        return article?.dateModified ? { ...item, lastmod: article.dateModified } : item;
+        // dateModified는 시간대가 붙은 전체 형식이다. 사이트맵 lastmod는 날짜만 둔다(W3C Datetime 허용 형식).
+        return article?.dateModified ? { ...item, lastmod: String(article.dateModified).slice(0, 10) } : item;
       },
     }),
   ],
