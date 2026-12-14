@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const guides = await getCollection('guide');
   const body = `# ${store.name}
 
-> ${store.name}은 ${store.founded}년 개업한 경기도 부천시 부천역 남부광장 인근 안경원입니다. 개업 후 ${yearsInBusiness()}년 동안 같은 자리에서 영업해 왔고, 개업 때부터 ${store.optician.role} ${store.optician.name}이 운영합니다. 자동굴절검사기와 양안시 검사로 시력을 측정해 안경·누진다초점 안경·선글라스를 맞추고 콘택트렌즈를 판매합니다. 연중무휴(공휴일 포함)입니다.
+> ${store.name}은 ${store.founded}년 개업한 경기도 부천시 부천역 남부광장 인근 안경원입니다. 개업 후 ${yearsInBusiness()}년 동안 같은 자리에서 영업해 왔고, 개업 때부터 ${store.optician.role} ${store.optician.name}이 운영합니다. 자동굴절검사기와 양안시 검사로 시력을 측정해 안경·누진다초점 안경·선글라스를 맞추고 콘택트렌즈를 판매합니다. ${store.hours.note}입니다.
 
 ## 매장 정보
 - 상호: ${store.name} (간판 영문 표기 ${store.alternateName.join(', ')})
@@ -37,6 +37,7 @@ ${parkingText ? `- 주차: 가능\n` : ''}${priceText ? `- 가격: ${priceText}\
 - [오시는 길](${u('/location/')}): 부천역 도보 경로, 버스, 주차
 - [취급 브랜드](${u('/brands/')})
 - [자주 묻는 질문](${u('/faq/')})
+- [매장 사진](${u('/gallery/')}): 외관·내부·진열 사진(촬영 연도 표기)
 ${services.map((s) => `- [${s.name}](${u(`/services/${s.slug}/`)}): ${s.description}`).join('\n')}
 
 ## 안경 가이드

@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { store, telHref, formatHours } from '../data/store';
+import { store, telHref, formatHours, parkingText } from '../data/store';
 interface Props { title?: string }
 const { title = '궁금한 점은 전화로 편하게 물어보세요' } = Astro.props;
 ---
@@ -8,7 +8,7 @@ const { title = '궁금한 점은 전화로 편하게 물어보세요' } = Astro
   <div class="container cta-inner">
     <div>
       <h2>{title}</h2>
-      <p>{store.address.short} · {formatHours()} · 주차 가능</p>
+      <p>{store.address.full} · {formatHours()}{parkingText && ` · ${parkingText}`}</p>
     </div>
     <div class="btn-row">
       <a class="btn btn--light" href={telHref}><Icon name="phone" />{store.phone}</a>

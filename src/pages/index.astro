@@ -42,7 +42,7 @@ const steps = [
         </p>
         <ul class="chips" aria-label="매장 핵심 정보">
           <li><Icon name="train" />{walkText}</li>
-          <li><Icon name="clock" />매일 {formatHours()} · 연중무휴</li>
+          <li><Icon name="clock" />매일 {formatHours()} · {store.hours.note}</li>
           {parkingText && <li><Icon name="car" />{parkingText}</li>}
           {priceText && <li><Icon name="won" />{priceText}</li>}
         </ul>

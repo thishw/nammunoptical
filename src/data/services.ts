@@ -32,7 +32,7 @@ export const services: Service[] = [
     h1: '부천역 시력검사와 안경 맞춤',
     metaTitle: '부천역 시력검사·안경 맞춤 | 양안시 검사 | 남문안경',
     description:
-      `${walkText} 남문안경. 자동굴절검사기와 양안시 검사로 두 눈이 함께 편한 안경을 맞춥니다. ${store.founded}년 개업, 대표 안경사 ${store.optician.name}.`,
+      `${walkText} 남문안경. 자동굴절검사기와 양안시 검사로 두 눈이 함께 편한 안경을 맞춥니다. ${store.founded}년 개업.`,
     keywords: ['부천역 시력검사', '부천 안경 맞추는 곳', '양안시 검사', '부천 안경점'],
     icon: 'exam',
     lead:
@@ -225,7 +225,7 @@ export const services: Service[] = [
     h1: '부천 선글라스와 도수 선글라스',
     metaTitle: '부천 선글라스·도수 선글라스 | 남문안경',
     description:
-      `${sunglassBrandsText} 브랜드 선글라스와 도수 선글라스. 자외선 차단·렌즈 농도·편광 고르는 기준까지, 부천역 남문안경에서 직접 써 보고 고르세요.`,
+      `${sunglassBrandsText} 브랜드 선글라스와 도수 선글라스. 자외선 차단·농도·편광 고르는 기준까지, 부천역 남문안경에서 써 보고 고르세요.`,
     keywords: ['부천 선글라스', '부천 도수 선글라스', '오클리 부천', '부천역 선글라스'],
     icon: 'sun',
     lead:

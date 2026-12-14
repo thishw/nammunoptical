@@ -21,7 +21,7 @@ const mapSrc = `https://maps.google.com/maps?q=${store.geo.lat},${store.geo.lng}
 ---
 <Base
   title={`오시는 길 | ${walkText}${parkingText ? ' · 주차 가능' : ''} | 남문안경`}
-  description={`남문안경 위치: ${store.address.full}(${store.address.lot}), ${store.landmark}. ${walkText}, ${bus1.stop} 정류장 도보 ${bus1.walkMin}분${parkingText ? ', 주차 가능' : ''}. ${formatHours()}.`}
+  description={`남문안경: ${store.address.full}, ${store.landmark}. ${walkText}${parkingText ? ', 주차 가능' : ''}, ${formatHours()}.`}
   crumbs={crumbs}
   schema={[faqSchema(faq)]}
 >

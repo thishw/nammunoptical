@@ -9,8 +9,8 @@ const years = yearsInBusiness();
 const crumbs = [ { name: '홈', path: '/' }, { name: '소개', path: '/about/' } ];
 ---
 <Base
-  title={`남문안경 소개 | ${store.founded}년 개업 · 대표 안경사 ${store.optician.name} | 부천역 안경원`}
-  description={`${store.founded}년 개업 때부터 ${years}년 동안 같은 자리를 지켜 온 부천역 남부광장 앞 남문안경. 개업 때부터 ${careerText}의 ${store.optician.name} 대표 안경사가 직접 운영합니다.`}
+  title={`부천역 남문안경 소개 | ${store.founded}년 개업 · 대표 안경사 ${store.optician.name}`}
+  description={`${store.founded}년 개업 후 ${years}년 동안 같은 자리를 지켜 온 부천역 남부광장 앞 남문안경. ${careerText} ${store.optician.name} 대표 안경사가 운영합니다.`}
   crumbs={crumbs}
 >
   <PageHero eyebrow={`Since ${store.founded}`} title={`같은 자리에서 ${years}년, 남문안경`} lead={`남문안경은 ${store.founded}년 부천역 남부광장 앞 지금 자리에서 문을 열었습니다. 개업 때부터 ${store.optician.role} ${store.optician.name}이 운영하고 있습니다.`} />
