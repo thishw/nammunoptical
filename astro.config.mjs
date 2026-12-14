@@ -12,7 +12,8 @@ let buildDir;
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // 사이트 CSS는 gzip 5KB 안팎이라 인라인해 렌더 차단 요청(왕복 1회)을 없앤다. Pretendard @font-face는 Base.astro에서 별도 비차단 파일로 뺐다.
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     {
       name: 'guide-sitemap-dates',
