@@ -20,10 +20,12 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
   noindex?: boolean;
 }
 
-const { title, description, crumbs, schema = [], ogType = 'website', noindex = false } = Astro.props;
+const { title, description, crumbs, schema = [], ogType = 'website', publishedTime, modifiedTime, noindex = false } = Astro.props;
 const site = Astro.site!;
 const path = Astro.url.pathname;
 const canonical = abs(site, path);
@@ -62,6 +64,8 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   <meta name="ICBM" content={`${store.geo.lat}, ${store.geo.lng}`} />
 
   <meta property="og:type" content={ogType} />
+  {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
   <meta property="og:site_name" content="남문안경" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content={title} />
@@ -143,6 +147,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
           <h2>안내</h2>
           <ul>
             <li><a href="/about/">남문안경 소개</a></li>
+            <li><a href="/gallery/">매장 사진</a></li>
             <li><a href="/guide/">안경 가이드</a></li>
             <li><a href="/location/">오시는 길</a></li>
             <li><a href="/faq/">자주 묻는 질문</a></li>

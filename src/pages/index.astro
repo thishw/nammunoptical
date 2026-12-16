@@ -35,7 +35,7 @@ const steps = [
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">부천역 남부광장 앞 · {store.founded}년 개업</p>
-        <h1>부천역 안경원,<br /><span class="accent">남문안경</span></h1>
+        <h1>부천역 안경원, <br /><span class="accent">남문안경</span></h1>
         <p class="lead">
           {store.founded}년부터 {years}년 동안 같은 자리에서, 가족이 함께 찾는 동네 안경원입니다.
           자동굴절검사기와 양안시 검사로 꼼꼼히 측정하고, 다양한 테와 렌즈 중에서 얼굴과 생활에 맞는 안경을 함께 고릅니다.
@@ -229,7 +229,7 @@ const steps = [
         </div>
       </div>
       <figure class="loc-photo">
-        <Image src={storefront} alt="부천역 남문안경 매장 외관 — NAMMUN 남문안경 간판과 전화번호 654-9540" widths={[480, 800]} sizes="(min-width: 900px) 440px, 100vw" loading="lazy" />
+        <Image src={storefront} alt="부천역 남문안경 매장 외관 — NAMMUN 남문안경 간판과 전화번호 654-9540" widths={[480, 800]} sizes="(min-width: 900px) 440px, 100vw" quality={70} loading="lazy" />
         <figcaption>남문안경 매장 외관 (부천자유시장 맞은편) · 2019년 촬영</figcaption>
       </figure>
     </div>
@@ -265,7 +265,7 @@ const steps = [
   .hero-grid {
     display: grid;
     gap: 36px;
-    align-items: center;
+    align-items: start;
   }
   @media (min-width: 900px) {
     .hero-grid {
@@ -373,6 +373,11 @@ const steps = [
     height: 20px;
     color: var(--brass);
     flex: none;
+  }
+  .hero-review .muted {
+    display: block;
+    font-size: 0.84rem;
+    margin-top: 2px;
   }
 
   .facts {
