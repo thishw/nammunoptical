@@ -5,8 +5,9 @@ import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import { store, telHref, walkText, formatHours, parkingText } from '../../data/store';
+import { services } from '../../data/services';
 // 바이라인은 매장(조직)만 — 개인 감수 표기는 운영자 확인 후 (스펙 미결 6)
-import { articleSchema, faqSchema, abs } from '../../lib/schema';
+import { articleSchema, faqSchema, abs, kstMidnight } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guide');
@@ -17,7 +18,13 @@ const { Content, headings } = await render(g);
 const site = Astro.site!;
 const path = `/guide/${g.id}/`;
 const fmt = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '.');
-const others = (await getCollection('guide')).filter((o) => o.id !== g.id).slice(0, 4);
+const allGuides = (await getCollection('guide')).sort((a, b) => a.id.localeCompare(b.id));
+const idx = allGuides.findIndex((o) => o.id === g.id);
+const others = Array.from(
+  { length: Math.min(4, allGuides.length - 1) },
+  (_, i) => allGuides[(idx + 1 + i) % allGuides.length],
+);
+const relatedServices = services.filter((s) => s.related.includes(g.id));
 const toc = headings.filter((h) => h.depth === 2);
 const schema: object[] = [
   articleSchema(site, {
@@ -36,7 +43,15 @@ const crumbs = [
   { name: g.data.title, path },
 ];
 ---
-<Base title={`${g.data.title} | 남문안경`} description={g.data.description} crumbs={crumbs} schema={schema} ogType="article">
+<Base
+  title={`${g.data.title} | 남문안경`}
+  description={g.data.description}
+  crumbs={crumbs}
+  schema={schema}
+  ogType="article"
+  publishedTime={kstMidnight(g.data.published)}
+  modifiedTime={kstMidnight(g.data.updated)}
+>
   <section class="page-hero">
     <div class="container narrow">
       <p class="eyebrow">안경 가이드</p>
@@ -69,6 +84,9 @@ const crumbs = [
             <li>{walkText}{parkingText ? ` · ${parkingText}` : ''}</li>
             <li>매일 {formatHours()} · {store.hours.note}</li>
             <li>전화 <a href={telHref}>{store.phone}</a> · <a href="/location/">오시는 길</a></li>
+            {relatedServices.length > 0 && (
+              <li>관련 서비스: {relatedServices.map((s, i) => <>{i > 0 && ' · '}<a href={`/services/${s.slug}/`}>{s.name}</a></>)}</li>
+            )}
           </ul>
         </aside>
         {g.data.faq.length > 0 && (
@@ -79,7 +97,7 @@ const crumbs = [
         )}
         <h2 id="sources">참고 자료</h2>
         <ul class="sources">
-          {g.data.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}<Icon name="external" /></a></li>)}
+          {g.data.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}<Icon name="external" /><span class="sr-only"> (새 창)</span></a></li>)}
         </ul>
         <p class="notice">이 글은 일반적인 정보이며 개인의 눈 상태에 대한 진단을 대신하지 않습니다. 갑작스러운 시력 저하, 통증, 충혈, 번쩍임이 있으면 안과 진료를 받으세요.</p>
       </article>

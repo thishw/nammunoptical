@@ -9,7 +9,7 @@ const list = keys.map(photo);
 <div class={`photo-grid photo-grid--${cols}`}>
   {list.map((p, i) => (
     <figure>
-      <Image src={p.src} alt={p.alt} widths={[400, 740]} sizes={cols === 2 ? '(min-width: 900px) 520px, 100vw' : '(min-width: 960px) 340px, (min-width: 640px) 50vw, 100vw'} loading={eager && i === 0 ? 'eager' : 'lazy'} />
+      <Image src={p.src} alt={p.alt} widths={[400, 740]} sizes={cols === 2 ? '(min-width: 900px) 520px, 100vw' : '(min-width: 960px) 340px, (min-width: 640px) 50vw, 100vw'} quality={70} loading={eager && i === 0 ? 'eager' : 'lazy'} fetchpriority={eager && i === 0 ? 'high' : undefined} />
       <figcaption>{p.caption}<span class="yr"> · {p.year}</span></figcaption>
     </figure>
   ))}
